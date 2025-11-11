@@ -1,0 +1,327 @@
+/* Variables CSS pour une maintenance facile */
+:root {
+    --primary-color: #2c3e50;
+    --secondary-color: #3498db;
+    --accent-color: #e74c3c;
+    --text-light: #2d484f;
+    --text-dark: #2c3e50;
+    --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    --transition: all 0.3s ease;
+}
+
+/* Navbar principale */
+.navbar {
+    background: linear-gradient(135deg, var(--primary-color) 0%, #34495e 100%) !important;
+    border-bottom: 3px solid var(--secondary-color);
+    padding: 0.5rem 1rem;
+    box-shadow: var(--shadow);
+}
+
+/* Brand/Logo */
+.navbar-brand {
+    font-size: 1.4rem;
+    padding: 0.5rem 0;
+    transition: var(--transition);
+}
+
+.navbar-brand:hover {
+    transform: translateY(-1px);
+}
+
+.logo-container {
+    background: var(--secondary-color);
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.logo-container i {
+    font-size: 1.5rem;
+    color: rgb(46, 45, 45);
+}
+
+.brand-text {
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+.brand-subtitle {
+    font-size: 0.7rem;
+    opacity: 0.8;
+    font-weight: 300;
+    letter-spacing: 0.5px;
+}
+
+/* Items de navigation */
+.nav-item-custom {
+    display: flex;
+    align-items: center;
+    padding: 0.75rem 1rem !important;
+    margin: 0 0.2rem;
+    border-radius: 8px;
+    transition: var(--transition);
+    position: relative;
+    overflow: hidden;
+}
+
+.nav-item-custom::before {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 0;
+    height: 2px;
+    background: var(--secondary-color);
+    transition: var(--transition);
+    transform: translateX(-50%);
+}
+
+.nav-item-custom:hover::before {
+    width: 80%;
+}
+
+.nav-item-custom:hover {
+    background: rgba(255, 255, 255, 0.1);
+    transform: translateY(-1px);
+}
+
+.nav-item-custom.active {
+    background: rgba(52, 152, 219, 0.2);
+    border-radius: 8px;
+}
+
+.nav-item-custom.active::before {
+    width: 80%;
+    background: var(--accent-color);
+}
+
+.nav-icon {
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 0.75rem;
+    transition: var(--transition);
+}
+
+.nav-item-custom:hover .nav-icon {
+    transform: scale(1.1);
+}
+
+.nav-item-custom.active .nav-icon {
+    color: var(--accent-color);
+}
+
+.nav-text {
+    font-weight: 500;
+    font-size: 0.9rem;
+}
+
+/* Toggle button animé */
+.navbar-toggler {
+    border: none;
+    padding: 0.25rem 0.5rem;
+    background: transparent !important;
+}
+
+.navbar-toggler:focus {
+    box-shadow: none !important;
+}
+
+.navbar-toggler-animated {
+    display: flex;
+    flex-direction: column;
+    width: 24px;
+    height: 18px;
+    position: relative;
+}
+
+.navbar-toggler-animated span {
+    display: block;
+    height: 2px;
+    width: 100%;
+    background: rgb(16, 8, 8);
+    margin: 2px 0;
+    transition: var(--transition);
+    transform-origin: center;
+}
+
+.navbar-toggler[aria-expanded="true"] .navbar-toggler-animated span:nth-child(1) {
+    transform: rotate(45deg) translate(6px, 6px);
+}
+
+.navbar-toggler[aria-expanded="true"] .navbar-toggler-animated span:nth-child(2) {
+    opacity: 0;
+}
+
+.navbar-toggler[aria-expanded="true"] .navbar-toggler-animated span:nth-child(3) {
+    transform: rotate(-45deg) translate(6px, -6px);
+}
+
+/* Profil utilisateur */
+.user-profile {
+    padding: 0.5rem 1rem !important;
+    border-radius: 8px;
+    transition: var(--transition);
+}
+
+.user-profile:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.user-avatar {
+    width: 32px;
+    height: 32px;
+    background: var(--secondary-color);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.user-avatar i {
+    font-size: 1.2rem;
+    color: white;
+}
+
+.user-info {
+    text-align: left;
+}
+
+.user-name {
+    font-weight: 600;
+    font-size: 0.9rem;
+    display: block;
+}
+
+.user-role {
+    font-size: 0.7rem;
+    opacity: 0.8;
+    display: block;
+}
+
+/* Dropdowns */
+.dropdown-menu {
+    border: none;
+    border-radius: 8px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+    margin-top: 0.5rem;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.dropdown-menu-dark {
+    background: var(--primary-color);
+}
+
+.dropdown-item {
+    padding: 0.75rem 1rem;
+    transition: var(--transition);
+    border-radius: 4px;
+    margin: 0.1rem 0.5rem;
+    width: auto;
+}
+
+.dropdown-item:hover {
+    background: var(--secondary-color);
+    transform: translateX(5px);
+}
+
+.dropdown-item.active {
+    background: var(--accent-color);
+}
+
+/* Badge de notification */
+.notification-badge {
+    position: fixed;
+    top: 15px;
+    right: 120px;
+    z-index: 1030;
+}
+
+.notification-badge .badge {
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+}
+
+/* Responsive Design */
+@media (max-width: 991.98px) {
+    .navbar-collapse {
+        background: var(--primary-color);
+        border-radius: 0 0 8px 8px;
+        margin-top: 0.5rem;
+        padding: 1rem;
+        box-shadow: var(--shadow);
+    }
+    
+    .nav-item-custom {
+        margin: 0.2rem 0;
+        justify-content: flex-start;
+    }
+    
+    .user-profile {
+        justify-content: flex-start;
+        margin-top: 1rem;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        padding-top: 1rem !important;
+    }
+    
+    .notification-badge {
+        right: 80px;
+        top: 12px;
+    }
+}
+
+@media (max-width: 576px) {
+    .navbar-brand {
+        font-size: 1.2rem;
+    }
+    
+    .brand-subtitle {
+        display: none;
+    }
+    
+    .logo-container {
+        width: 35px;
+        height: 35px;
+    }
+    
+    .logo-container i {
+        font-size: 1.3rem;
+    }
+}
+
+/* Animation de chargement pour le logo */
+.bx-flashing {
+    animation: flash 2s infinite;
+}
+
+@keyframes flash {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}
+
+/* Effet de profondeur */
+.navbar {
+    position: relative;
+    z-index: 1000;
+}
+
+.navbar::after {
+    content: '';
+    position: absolute;
+    bottom: -3px;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, var(--secondary-color), transparent);
+}
